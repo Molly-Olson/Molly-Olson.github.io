@@ -690,6 +690,37 @@
   .orb-followup a { color: var(--gold); }
   @media (prefers-reduced-motion: reduce) { .orb.shaking, .orb-glow { animation: none; } }
 
+
+  /* ── FOT CHOY BOARD ── */
+  .fc-section { background: var(--ink); border-top: 1px solid var(--line-soft); }
+  .fc-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .fc-wish { width: 100%; max-width: 520px; margin: 0 auto 20px; display: block; background: var(--ink-mid); border: 1px solid var(--line-soft);
+    color: var(--petal); padding: 14px 18px; font-family: 'Cormorant Garamond', serif; font-size: 18px; text-align: center; outline: none; }
+  .fc-wish:focus { border-color: var(--gold-dim); }
+  .fc-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-width: 1000px; margin: 0 auto;
+    background: #2a2010; padding: 8px; border: 1px solid var(--gold-dim); }
+  .fc-house { background: #e9d9a0; color: #2b2210; min-height: 112px; display: flex; flex-direction: column; align-items: center;
+    padding: 6px 4px; cursor: pointer; border: 2px solid transparent; font-family: Georgia, serif; }
+  .fc-house:hover, .fc-house.sel { border-color: var(--gold); }
+  .fc-house.wish { box-shadow: inset 0 0 0 2px #8a6e2f; }
+  .fc-hname { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; text-align: center; line-height: 1.2; }
+  .fc-card { margin-top: 8px; width: 46px; height: 64px; background: #fffaf0; border: 1px solid #b9a27a; border-radius: 4px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 18px; line-height: 1;
+    box-shadow: 0 2px 4px rgba(0,0,0,.25); opacity: 0; transform: translateY(-14px) rotate(-6deg); transition: opacity .35s, transform .35s; }
+  .fc-card.in { opacity: 1; transform: none; }
+  .fc-card.red { color: #b3261e; } .fc-card.black { color: #1a1a1a; }
+  .fc-card small { font-size: 20px; }
+  .fc-read { max-width: 760px; margin: 28px auto 0; background: var(--ink-mid); border: 1px solid var(--line-soft); padding: 28px 32px; min-height: 60px; }
+  .fc-read h3 { font-weight: 400; color: var(--gold); font-size: 22px; margin-bottom: 8px; }
+  .fc-read p { color: var(--petal); font-size: 17px; margin-bottom: 10px; }
+  .fc-read .fc-note { color: var(--shadow); font-style: italic; font-size: 15px; }
+  .fc-seq { border-top: 1px solid var(--line-soft); margin-top: 14px; padding-top: 14px; }
+  @media (max-width: 768px) {
+    .fc-board { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 6px; }
+    .fc-house { min-height: 92px; } .fc-hname { font-size: 8px; letter-spacing: 0.3px; word-break: break-word; hyphens: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fc-card { transition: none; } }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav { padding: 14px 20px; }
@@ -715,6 +746,7 @@
   <a href="#" class="nav-logo">✦ Magical Mo Yo ✦</a>
   <ul class="nav-links">
     <li><a href="#oracle">Free Oracle</a></li>
+    <li><a href="#fotchoy">Fot Choy</a></li>
     <li><a href="#readings">Readings</a></li>
     <li><a href="#charts">Charts</a></li>
     <li><a href="#downloads">Downloads</a></li>
@@ -752,6 +784,23 @@
       </button>
       <p id="orb-f" class="orb-followup"></p>
     </div>
+  </div>
+</section>
+
+<!-- FOT CHOY INSTANT BOARD -->
+<section class="fc-section" id="fotchoy">
+  <div class="section-inner">
+    <span class="eyebrow">Instant · Gong Hee Fot Choy</span>
+    <h2 class="section-title">Lay the board for your wish</h2>
+    <p class="section-sub">Hold your wish in your heart, type it below, and let the 32 cards fall into the 32 houses</p>
+    <div class="gold-rule"></div>
+    <input id="fc-wish" class="fc-wish" type="text" maxlength="160" placeholder="My wish is..." aria-label="Your wish">
+    <div class="fc-controls">
+      <button id="fc-deal" class="btn-primary" type="button">Deal my board</button>
+      <button id="fc-month" class="btn-outline" type="button">This month's collective board</button>
+    </div>
+    <div id="fc-board" class="fc-board" aria-label="Gong Hee Fot Choy board"></div>
+    <div id="fc-read" class="fc-read" aria-live="polite"><p class="fc-note">Your reading will appear here. Once the cards are down, tap any house to read it.</p></div>
   </div>
 </section>
 
@@ -1189,6 +1238,103 @@
     }
     orb.addEventListener('click', ask);
     q.addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
+  })();
+  // Gong Hee Fot Choy instant board
+  (function () {
+    var HOUSES = ['Compass','Wishes','Success','Moon','Surprises','Popularity','Abode','Journey',
+      'Papers','Vocation','Marriage','Happiness','Enjoyment','Messages','Relatives','Health',
+      'Money','Seasons','Friends','Gifts','Letters','Trouble','Disappointment','Death',
+      'Undertaking','Achievements','Inheritance','Callers','Gratitude','Inquirer','Luck','Sun'];
+    var RANKS = ['7','8','9','10','J','Q','K','A'];
+    var RANK_NAMES = {'7':'Seven','8':'Eight','9':'Nine','10':'Ten','J':'Jack','Q':'Queen','K':'King','A':'Ace'};
+    var SUITS = [
+      {k:'H', sym:'♥', name:'Hearts',   red:true,  theme:'love, friendship and matters close to your heart'},
+      {k:'D', sym:'♦', name:'Diamonds', red:true,  theme:'fortune, money and papers of every kind'},
+      {k:'C', sym:'♣', name:'Clubs',    red:false, theme:'luck, wisdom and business'},
+      {k:'S', sym:'♠', name:'Spades',   red:false, theme:'a challenge or worry asking for your attention'}];
+
+    // ✦ MO'S MEANINGS GO HERE ✦
+    // Key format: 'House|Card', e.g. 'Wishes|AH' = Ace of Hearts in the House of Wishes.
+    // Anything not filled in yet uses the general placeholder text below.
+    var MEANINGS = {};
+
+    // Groups of 3 or 4 of the same rank touching (corners count). Mo: check these in your own words.
+    var SEQ = {
+      A:{4:'A big change is moving through your life.',3:'Your troubles are on their way out.'},
+      K:{4:'Good times are coming.',3:'Good news is on its way.'},
+      Q:{4:'Expect company.',3:'Watch for friction with friends.'},
+      J:{4:'Someone far away is coming home.',3:'An old friend comes back around.'},
+      '10':{4:'Luck with money.',3:'Your circle of friends is shifting.'},
+      '9':{4:'A new venture begins.',3:'Good times are stored up for you.'},
+      '8':{4:'A change of state, maybe travel.',3:'Your situation is changing.'},
+      '7':{4:'Opposition or tension around you.',3:'A season of sadness that will pass.'}};
+
+    function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function deck(rand) { var d = []; SUITS.forEach(function (s) { RANKS.forEach(function (r) { d.push({r:r, s:s}); }); });
+      for (var i = d.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)); var t = d[i]; d[i] = d[j]; d[j] = t; } return d; }
+    function cardName(c) { return RANK_NAMES[c.r] + ' of ' + c.s.name; }
+    function meaning(house, c) {
+      var m = MEANINGS[house + '|' + c.r + c.s.k];
+      if (m) return m;
+      return 'The ' + cardName(c) + ' brings ' + c.s.theme + ' into the House of ' + house + '. Sit with how that touches this part of your life.';
+    }
+
+    var board = document.getElementById('fc-board'), read = document.getElementById('fc-read'),
+        wish = document.getElementById('fc-wish'), layout = [], mode = 'personal';
+
+    function sequences() {
+      var cols = 8, seen = {}, out = [];
+      for (var i = 0; i < 32; i++) {
+        if (seen[i]) continue;
+        var group = [i], stack = [i]; seen[i] = true;
+        while (stack.length) { var a = stack.pop(), ar = Math.floor(a / cols), ac = a % cols;
+          for (var b = 0; b < 32; b++) { if (seen[b] || layout[b].r !== layout[i].r) continue;
+            if (Math.abs(Math.floor(b / cols) - ar) <= 1 && Math.abs(b % cols - ac) <= 1) { seen[b] = true; group.push(b); stack.push(b); } } }
+        if (group.length >= 3) out.push({r: layout[i].r, n: Math.min(group.length, 4)});
+      }
+      return out;
+    }
+    function showHouse(i) {
+      [].forEach.call(board.children, function (el, k) { el.classList.toggle('sel', k === i); });
+      var c = layout[i], h = HOUSES[i];
+      read.innerHTML = '<h3>House of ' + h + '</h3><p><strong>' + cardName(c) + '</strong></p><p>' + meaning(h, c) + '</p>' +
+        '<p class="fc-note">Tap another house to keep reading.</p>';
+    }
+    function showWish() {
+      var c = layout[1], seqs = sequences();
+      var intro = mode === 'month'
+        ? '<h3>The collective board for ' + new Date().toLocaleString('en-US', {month:'long', year:'numeric'}) + '</h3><p class="fc-note">Everyone who visits this month sees this same board.</p>'
+        : '<h3>Your wish</h3>' + (wish.value.trim() ? '<p class="fc-note">“' + wish.value.trim().replace(/[<>&]/g, '') + '”</p>' : '');
+      var html = intro + '<p><strong>' + cardName(c) + '</strong> fell in the House of Wishes.</p><p>' + meaning('Wishes', c) + '</p>';
+      if (c.s.k === 'S') html += '<p>A spade here means something is pushing against your wish right now. Look at what stands in the way.</p>';
+      if (seqs.length) html += '<div class="fc-seq"><p><strong>Patterns on your board</strong></p>' +
+        seqs.map(function (q) { return '<p>' + q.n + ' ' + RANK_NAMES[q.r] + 's together: ' + SEQ[q.r][q.n] + '</p>'; }).join('') + '</div>';
+      html += '<p class="fc-note">Tap any house on the board to read it. Want Mo to read your whole board with you? <a href="#book" style="color:var(--gold)">Book a live Fot Choy reading</a>.</p>';
+      read.innerHTML = html;
+    }
+    function deal(seed) {
+      layout = deck(rng(seed)); board.innerHTML = '';
+      HOUSES.forEach(function (h, i) {
+        var c = layout[i], el = document.createElement('div');
+        el.className = 'fc-house' + (i === 1 ? ' wish' : ''); el.tabIndex = 0; el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', 'House of ' + h + ': ' + cardName(c));
+        el.innerHTML = '<span class="fc-hname">' + h + '</span><span class="fc-card ' + (c.s.red ? 'red' : 'black') + '">' + c.r + '<small>' + c.s.sym + '</small></span>';
+        el.addEventListener('click', function () { showHouse(i); });
+        el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showHouse(i); } });
+        board.appendChild(el);
+        setTimeout(function () { el.querySelector('.fc-card').classList.add('in'); }, 60 * i);
+      });
+      setTimeout(showWish, 60 * 32 + 300);
+    }
+    document.getElementById('fc-deal').addEventListener('click', function () {
+      if (!wish.value.trim()) { wish.focus(); read.innerHTML = '<p class="fc-note">First, make your wish ✦</p>'; return; }
+      mode = 'personal'; deal(Math.floor(Math.random() * 1e9));
+    });
+    document.getElementById('fc-month').addEventListener('click', function () {
+      var d = new Date(); mode = 'month'; deal(d.getFullYear() * 100 + d.getMonth() + 1);
+    });
   })();
 </script>
 </body>
