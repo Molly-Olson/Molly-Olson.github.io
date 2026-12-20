@@ -845,17 +845,17 @@
       <div class="offering-card">
         <span class="offering-symbol">◯</span>
         <h3>Pendulum Reading</h3>
-        <p>Yes/no clarity for the questions that need a straight answer. Mo works the pendulum on camera and sends you the recording.</p>
-        <span class="offering-price">$55 recorded</span>
-        <a href="#request" class="offering-link" data-rec="Pendulum, recorded ($55)">Request a recording</a>
+        <p>Yes/no clarity for the questions that need a straight answer. Ask live with Mo, or get a recorded session sent to you.</p>
+        <span class="offering-price">$77 live<br>$55 recorded</span>
+        <a href="#book" class="offering-link">Book live</a><br><a href="#request" class="offering-link" data-rec="Pendulum, recorded ($55)">Request a recording</a>
       </div>
 
       <div class="offering-card">
         <span class="offering-symbol">ᚱ</span>
         <h3>Rune Casting</h3>
-        <p>Elder Futhark runes cast for your question, read with grounded, direct guidance and sent to you as a recording.</p>
-        <span class="offering-price">$44 recorded</span>
-        <a href="#request" class="offering-link" data-rec="Runes, recorded ($44)">Request a recording</a>
+        <p>Elder Futhark runes cast for your question, read with grounded, direct guidance, live or recorded.</p>
+        <span class="offering-price">$66 live<br>$44 recorded</span>
+        <a href="#book" class="offering-link">Book live</a><br><a href="#request" class="offering-link" data-rec="Runes, recorded ($44)">Request a recording</a>
       </div>
 
     </div>
@@ -1120,7 +1120,7 @@
           <option value="Complete Cosmic Bundle ($88)">Complete Bundle (both) — $88</option>
         </select>
       </div>
-      <p style="font-size:13px;color:var(--shadow);font-style:italic;margin-bottom:24px;line-height:1.7;">Pressing the button opens an email with your details already filled in. Just hit send! Then send payment via Venmo <strong style="color:var(--petal);">@Magical-Mo-888</strong> or CashApp <strong style="color:var(--petal);">$MagicalMo888</strong> and your chart will be delivered to your email within 48 hours. ✦</p>
+      <p style="font-size:13px;color:var(--shadow);font-style:italic;margin-bottom:24px;line-height:1.7;">Pressing the button opens an email with your details already filled in. Just hit send! Then send payment via Venmo <strong style="color:var(--petal);">@Magical-Mo-888</strong> and your chart will be delivered to your email within 48 hours. ✦</p>
       <button type="submit" class="btn-primary" style="display:block;width:100%;text-align:center;">Send My Details to Mo</button>
       <p id="f-fallback" style="display:none;font-size:13px;color:var(--mist);font-style:italic;margin-top:16px;text-align:center;">No email app opened? Email your details to <strong style="color:var(--petal);">magicalmo888@gmail.com</strong></p>
     </form>
@@ -1146,7 +1146,7 @@
           <option>Runes, recorded ($44)</option>
         </select></div>
       <div style="margin-bottom:28px;"><label for="r-q" class="rf-label">Your Question or Wish</label><textarea id="r-q" class="rf-input" rows="4" required placeholder="What would you like guidance on?"></textarea></div>
-      <p style="font-size:14px;color:var(--shadow);font-style:italic;margin-bottom:24px;line-height:1.7;">Pressing the button opens an email with your details filled in. Just hit send! Then pay via Venmo <strong style="color:var(--petal);">@Magical-Mo-888</strong> or Cash App <strong style="color:var(--petal);">$MagicalMo888</strong> with your name in the note, and your video arrives within 48 hours. ✦</p>
+      <p style="font-size:14px;color:var(--shadow);font-style:italic;margin-bottom:24px;line-height:1.7;">Pressing the button opens an email with your details filled in. Just hit send! Then pay via Venmo <strong style="color:var(--petal);">@Magical-Mo-888</strong> with your name in the note, and your video arrives within 48 hours. ✦</p>
       <button type="submit" class="btn-primary" style="display:block;width:100%;">Send My Request to Mo</button>
       <p id="r-fallback" style="display:none;font-size:13px;color:var(--mist);font-style:italic;margin-top:16px;text-align:center;">No email app opened? Email your request to <strong style="color:var(--petal);">magicalmo888@gmail.com</strong></p>
     </form>
@@ -1163,11 +1163,6 @@
     <div style="text-align:center;">
       <p style="font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Venmo</p>
       <p style="font-size:18px;color:var(--petal);font-style:italic;">@Magical-Mo-888</p>
-    </div>
-    <div style="width:1px;height:40px;background:var(--line-soft);"></div>
-    <div style="text-align:center;">
-      <p style="font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Cash App</p>
-      <p style="font-size:18px;color:var(--petal);font-style:italic;">$MagicalMo888</p>
     </div>
     <div style="width:1px;height:40px;background:var(--line-soft);"></div>
     <div style="text-align:center;">
@@ -1235,7 +1230,7 @@
     e.preventDefault();
     var v = function (id) { return document.getElementById(id).value.trim(); };
     var body = 'Hi Mo! I would like a recorded reading.\n\nName: ' + v('r-name') + '\nEmail: ' + v('r-email') +
-      '\nReading: ' + v('r-type') + '\n\nMy question or wish:\n' + v('r-q') + '\n\nI will send payment by Venmo / Cash App. Thank you!';
+      '\nReading: ' + v('r-type') + '\n\nMy question or wish:\n' + v('r-q') + '\n\nI will send payment by Venmo. Thank you!';
     window.location.href = 'mailto:magicalmo888@gmail.com?subject=' + encodeURIComponent('Recorded Reading Request: ' + v('r-type')) + '&body=' + encodeURIComponent(body);
     document.getElementById('r-fallback').style.display = 'block';
   });
@@ -1254,7 +1249,7 @@
       'Date of birth: ' + v('f-dob') + '\n' +
       'Time of birth: ' + time + '\n' +
       'Birth place: ' + v('f-place') + '\n\n' +
-      'I will send payment by Venmo / Cash App. Thank you!';
+      'I will send payment by Venmo. Thank you!';
     window.location.href = 'mailto:magicalmo888@gmail.com?subject=' +
       encodeURIComponent('Chart Order: ' + v('f-chart')) + '&body=' + encodeURIComponent(body);
     document.getElementById('f-fallback').style.display = 'block';
