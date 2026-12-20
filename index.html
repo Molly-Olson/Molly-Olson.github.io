@@ -20,7 +20,7 @@
     --gold-pale: #f0e0b0;
     --petal:     #e8dfc8;
     --mist:      #b8a8d0;
-    --shadow:    #6a5a8a;
+    --shadow:    #a597c4;
     --line:      rgba(201,168,76,0.2);
     --line-soft: rgba(100,80,140,0.3);
   }
@@ -107,13 +107,13 @@
     background: linear-gradient(to bottom, rgba(12,9,22,0.85) 0%, rgba(12,9,22,0.75) 50%, rgba(12,9,22,0.88) 100%);
     pointer-events: none;
   }
+  .hero > * { position: relative; z-index: 1; }
   .hero-eyebrow {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 6px;
     color: var(--gold);
     text-transform: uppercase;
     margin-bottom: 24px;
-    opacity: 0.8;
   }
   .hero-ornament {
     font-size: 22px;
@@ -124,7 +124,8 @@
   }
   .hero h1 {
     font-size: clamp(38px, 6vw, 72px);
-    font-weight: 300;
+    font-weight: 400;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.6);
     line-height: 1.12;
     letter-spacing: 2px;
     color: var(--petal);
@@ -135,19 +136,19 @@
     font-style: italic;
   }
   .hero-tagline {
-    font-size: 16px;
+    font-size: 19px;
     font-style: italic;
-    color: var(--mist);
-    font-weight: 300;
+    color: var(--petal);
+    font-weight: 400;
     margin: 24px auto 12px;
     max-width: 480px;
     line-height: 1.9;
     letter-spacing: 0.5px;
   }
   .hero-disciplines {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 4px;
-    color: var(--shadow);
+    color: var(--mist);
     text-transform: uppercase;
     margin-bottom: 48px;
   }
@@ -194,7 +195,7 @@
     transform: translateX(-50%);
     font-size: 11px;
     letter-spacing: 3px;
-    color: var(--shadow);
+    color: var(--mist);
     text-transform: uppercase;
     animation: float 2.5s ease-in-out infinite;
   }
@@ -270,7 +271,7 @@
     margin-bottom: 14px;
   }
   .offering-card p {
-    font-size: 15px;
+    font-size: 16px;
     color: var(--shadow);
     font-style: italic;
     line-height: 1.8;
@@ -644,8 +645,50 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  .footer-bottom p { font-size: 11px; color: rgba(106,90,138,0.5); letter-spacing: 1px; }
+  .footer-bottom p { font-size: 12px; color: var(--shadow); letter-spacing: 1px; }
   .footer-ornament { font-size: 13px; color: var(--gold); opacity: 0.4; letter-spacing: 4px; }
+
+
+  /* ── ORACLE ORB ── */
+  .orb-section { background: var(--ink-mid); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); text-align: center; }
+  .orb-wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .orb {
+    width: 260px; height: 260px; border-radius: 50%; position: relative; cursor: pointer;
+    background: radial-gradient(circle at 35% 30%, #3a2a5c 0%, #1a1030 45%, #06040c 100%);
+    box-shadow: 0 0 60px rgba(201,168,76,0.18), inset -18px -24px 50px rgba(0,0,0,0.7), inset 10px 12px 30px rgba(184,168,208,0.12);
+    border: none; font-family: inherit; display: flex; align-items: center; justify-content: center;
+  }
+  .orb::before { content: ''; position: absolute; top: 18%; left: 24%; width: 34%; height: 20%; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.22), transparent 70%); transform: rotate(-25deg); pointer-events: none; }
+  .orb-window {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: radial-gradient(circle, #1b1238 0%, #0a0716 75%);
+    border: 1px solid var(--gold-dim); box-shadow: inset 0 0 25px rgba(0,0,0,0.9);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .orb-answer {
+    font-size: 19px; line-height: 1.3; color: var(--gold-pale); font-style: italic;
+    text-shadow: 0 0 12px rgba(201,168,76,0.7); opacity: 0; transition: opacity 1.2s ease;
+  }
+  .orb-answer.show { opacity: 1; }
+  .orb-idle { font-size: 34px; color: var(--gold); opacity: 0.7; }
+  .orb.shaking { animation: orbshake 0.9s ease-in-out; }
+  @keyframes orbshake {
+    0%,100% { transform: translate(0,0) rotate(0); }
+    15% { transform: translate(-10px,4px) rotate(-6deg); } 30% { transform: translate(9px,-5px) rotate(5deg); }
+    45% { transform: translate(-7px,-3px) rotate(-4deg); } 60% { transform: translate(6px,4px) rotate(3deg); }
+    75% { transform: translate(-3px,2px) rotate(-1deg); }
+  }
+  .orb-glow { animation: orbglow 4s ease-in-out infinite; }
+  @keyframes orbglow { 0%,100% { box-shadow: 0 0 50px rgba(201,168,76,0.15), inset -18px -24px 50px rgba(0,0,0,0.7); } 50% { box-shadow: 0 0 80px rgba(201,168,76,0.32), inset -18px -24px 50px rgba(0,0,0,0.7); } }
+  .orb-input {
+    width: 100%; max-width: 460px; background: var(--ink); border: 1px solid var(--line-soft); color: var(--petal);
+    padding: 14px 18px; font-family: 'Cormorant Garamond', serif; font-size: 18px; text-align: center; outline: none;
+  }
+  .orb-input:focus { border-color: var(--gold-dim); }
+  .orb-followup { font-size: 16px; font-style: italic; color: var(--shadow); max-width: 480px; min-height: 1.7em; }
+  .orb-followup a { color: var(--gold); }
+  @media (prefers-reduced-motion: reduce) { .orb.shaking, .orb-glow { animation: none; } }
 
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
@@ -671,6 +714,7 @@
 <nav>
   <a href="#" class="nav-logo">✦ Magical Mo Yo ✦</a>
   <ul class="nav-links">
+    <li><a href="#oracle">Free Oracle</a></li>
     <li><a href="#readings">Readings</a></li>
     <li><a href="#charts">Charts</a></li>
     <li><a href="#downloads">Downloads</a></li>
@@ -693,6 +737,23 @@
   </div>
   <span class="hero-scroll">✦ scroll ✦</span>
 </header>
+
+<!-- ORACLE ORB -->
+<section class="orb-section" id="oracle">
+  <div class="section-inner">
+    <span class="eyebrow">Free · Ask anytime</span>
+    <h2 class="section-title">Ask the Oracle Orb</h2>
+    <p class="section-sub">Hold a yes-or-no question in your mind, type it below, and touch the orb</p>
+    <div class="gold-rule"></div>
+    <div class="orb-wrap">
+      <input id="orb-q" class="orb-input" type="text" maxlength="140" placeholder="Will this month bring what I've been waiting for?" aria-label="Your question">
+      <button id="orb" class="orb orb-glow" type="button" aria-label="Touch the orb for an answer">
+        <span class="orb-window"><span id="orb-a" class="orb-answer" aria-live="polite"></span><span id="orb-idle" class="orb-idle">☽</span></span>
+      </button>
+      <p id="orb-f" class="orb-followup"></p>
+    </div>
+  </div>
+</section>
 
 <!-- READINGS -->
 <section class="offerings" id="readings">
@@ -770,7 +831,7 @@
           <span class="chart-price">$55</span>
           <span class="chart-price-label">delivered as PDF</span>
         </div>
-        <a href="#book" class="btn-outline">Order your chart</a>
+        <a href="#order" class="btn-outline" data-chart="Birth Chart PDF ($55)">Order your chart</a>
       </div>
 
       <div class="chart-card">
@@ -787,7 +848,7 @@
           <span class="chart-price">$55</span>
           <span class="chart-price-label">delivered as PDF</span>
         </div>
-        <a href="#book" class="btn-outline">Order your chart</a>
+        <a href="#order" class="btn-outline" data-chart="Human Design PDF ($55)">Order your chart</a>
       </div>
 
       <div class="chart-card" style="border-color: rgba(201,168,76,0.35);">
@@ -805,7 +866,7 @@
           <span class="chart-price">$88</span>
           <span class="chart-price-label">both reports together</span>
         </div>
-        <a href="#book" class="btn-primary">Order the bundle</a>
+        <a href="#order" class="btn-primary" data-chart="Complete Cosmic Bundle ($88)">Order the bundle</a>
       </div>
 
     </div>
@@ -963,35 +1024,37 @@
     <h2 class="section-title">Your Cosmic Blueprint</h2>
     <p class="section-sub">Fill in your details and Mo will deliver your personalised PDF within 48 hours</p>
     <div class="gold-rule"></div>
-    <div style="background:var(--ink-mid);border:1px solid var(--line-soft);padding:40px;">
+    <form id="chart-form" style="background:var(--ink-mid);border:1px solid var(--line-soft);padding:40px;">
       <div style="margin-bottom:24px;">
-        <label style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Your Name</label>
-        <input type="text" placeholder="First name is fine" style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
+        <label for="f-name" style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Your Name</label>
+        <input id="f-name" type="text" required placeholder="First name is fine" style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
       </div>
       <div style="margin-bottom:24px;">
-        <label style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Date of Birth</label>
-        <input type="date" style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
+        <label for="f-dob" style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Date of Birth</label>
+        <input id="f-dob" type="date" required style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
       </div>
       <div style="margin-bottom:24px;">
-        <label style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Time of Birth <span style="color:var(--shadow);font-size:12px;letter-spacing:1px;text-transform:none;font-style:italic;">(as exact as possible)</span></label>
-        <input type="time" style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
+        <label for="f-tob" style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Time of Birth <span style="color:var(--shadow);font-size:12px;letter-spacing:1px;text-transform:none;font-style:italic;">(as exact as possible)</span></label>
+        <input id="f-tob" type="time" style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
+        <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--shadow);font-style:italic;"><input id="f-tob-unknown" type="checkbox"> I don't know my birth time</label>
       </div>
       <div style="margin-bottom:24px;">
-        <label style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">City &amp; Country of Birth</label>
-        <input type="text" placeholder="e.g. Phoenix, Arizona, USA" style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
+        <label for="f-place" style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">City &amp; Country of Birth</label>
+        <input id="f-place" type="text" required placeholder="e.g. Phoenix, Arizona, USA" style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
       </div>
       <div style="margin-bottom:32px;">
-        <label style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Which Chart?</label>
-        <select style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
+        <label for="f-chart" style="display:block;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Which Chart?</label>
+        <select id="f-chart" required style="width:100%;background:var(--ink);border:1px solid var(--line-soft);color:var(--petal);padding:12px 16px;font-family:'Cormorant Garamond',serif;font-size:17px;outline:none;">
           <option value="">Select your chart...</option>
-          <option value="birth">Birth Chart PDF — $55</option>
-          <option value="hd">Human Design PDF — $55</option>
-          <option value="bundle">Complete Bundle (both) — $88</option>
+          <option value="Birth Chart PDF ($55)">Birth Chart PDF — $55</option>
+          <option value="Human Design PDF ($55)">Human Design PDF — $55</option>
+          <option value="Complete Cosmic Bundle ($88)">Complete Bundle (both) — $88</option>
         </select>
       </div>
-      <p style="font-size:13px;color:var(--shadow);font-style:italic;margin-bottom:24px;line-height:1.7;">After submitting, send payment via Venmo <strong style="color:var(--petal);">@Magical-Mo-888</strong> or CashApp <strong style="color:var(--petal);">$MagicalMo888</strong> and your chart will be delivered to your email within 48 hours. ✦</p>
-      <a href="mailto:magicalmo888@gmail.com?subject=Chart Order" class="btn-primary" style="display:block;text-align:center;">Send My Details to Mo</a>
-    </div>
+      <p style="font-size:13px;color:var(--shadow);font-style:italic;margin-bottom:24px;line-height:1.7;">Pressing the button opens an email with your details already filled in. Just hit send! Then send payment via Venmo <strong style="color:var(--petal);">@Magical-Mo-888</strong> or CashApp <strong style="color:var(--petal);">$MagicalMo888</strong> and your chart will be delivered to your email within 48 hours. ✦</p>
+      <button type="submit" class="btn-primary" style="display:block;width:100%;text-align:center;">Send My Details to Mo</button>
+      <p id="f-fallback" style="display:none;font-size:13px;color:var(--mist);font-style:italic;margin-top:16px;text-align:center;">No email app opened? Email your details to <strong style="color:var(--petal);">magicalmo888@gmail.com</strong></p>
+    </form>
   </div>
 </section>
 
@@ -1023,20 +1086,11 @@
 <!-- RAFFLE -->
 <section style="background:var(--ink-mid);border-top:1px solid var(--line-soft);padding:60px 32px;text-align:center;">
   <div class="section-inner" style="max-width:680px;">
-    <span class="eyebrow">✦ The Oracle Raffle ✦</span>
+    <span class="eyebrow">✦ The Monthly Oracle Giveaway ✦</span>
     <h2 class="section-title">Win a Free Reading</h2>
-    <p style="font-size:16px;font-style:italic;color:var(--shadow);line-height:1.9;margin-bottom:32px;">Send $1 via Venmo or CashApp to enter the monthly raffle for a free personal reading. Every dollar is one entry. Winner announced on TikTok at the end of each month.</p>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;">
-      <div style="background:var(--ink);border:1px solid var(--line-soft);padding:20px 32px;">
-        <p style="font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Venmo</p>
-        <p style="font-size:22px;color:var(--petal);font-style:italic;">@Magical-Mo-888</p>
-      </div>
-      <div style="background:var(--ink);border:1px solid var(--line-soft);padding:20px 32px;">
-        <p style="font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Cash App</p>
-        <p style="font-size:22px;color:var(--petal);font-style:italic;">$MagicalMo888</p>
-      </div>
-    </div>
-    <p style="font-size:13px;color:var(--shadow);font-style:italic;">Include your email in the payment note so Mo can reach you if you win ✦</p>
+    <p style="font-size:17px;font-style:italic;color:var(--shadow);line-height:1.9;margin-bottom:24px;">Every month, one seeker wins a free personal reading from Mo. To enter, follow <strong style="color:var(--petal);">@magicalmo888</strong> on TikTok and comment on that month's giveaway video. The winner is announced on TikTok at the end of the month.</p>
+    <a href="https://tiktok.com/@magicalmo888" target="_blank" rel="noopener" class="btn-primary">Enter on TikTok</a>
+    <p style="font-size:13px;color:var(--shadow);font-style:italic;margin-top:20px;">Free to enter. No purchase or payment necessary. One entry per person per month. ✦</p>
     <div style="margin-top:32px;padding:24px;border:1px solid var(--line);background:rgba(201,168,76,0.05);">
       <p style="font-size:14px;color:var(--gold);font-style:italic;letter-spacing:1px;">🌙 Face Reveal Milestone 🌙</p>
       <p style="font-size:15px;color:var(--mist);font-style:italic;margin-top:8px;">When @magicalmo888 hits 10,000 followers on TikTok, Mo shows her face for the first time. Follow to be there when it happens.</p>
@@ -1066,7 +1120,7 @@
       <h5>Connect</h5>
       <ul>
         <li><a href="#about">About Mo</a></li>
-        <li><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://tiktok.com/@magicalmo888" target="_blank" rel="noopener">TikTok</a></li>
         <li><a href="#downloads">Monthly Readings</a></li>
         <li><a href="#downloads">Guides &amp; Calendars</a></li>
         <li><a href="#book">Book a Reading</a></li>
@@ -1075,10 +1129,67 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2025 Magical Mo Yo · All readings offered for entertainment and spiritual exploration purposes</p>
+    <p>© <span id="yr">2026</span> Magical Mo Yo · All readings offered for entertainment and spiritual exploration purposes</p>
     <span class="footer-ornament">✦ ☽ ✦</span>
   </div>
 </footer>
 
+<script>
+  // Chart order form: puts the customer's details into the email for them
+  var form = document.getElementById('chart-form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var time = document.getElementById('f-tob-unknown').checked ? 'Unknown' : (v('f-tob') || 'Not given');
+    var body = 'Hi Mo! Here are my details for my chart order:\n\n' +
+      'Name: ' + v('f-name') + '\n' +
+      'Chart: ' + v('f-chart') + '\n' +
+      'Date of birth: ' + v('f-dob') + '\n' +
+      'Time of birth: ' + time + '\n' +
+      'Birth place: ' + v('f-place') + '\n\n' +
+      'I will send payment by Venmo / Cash App. Thank you!';
+    window.location.href = 'mailto:magicalmo888@gmail.com?subject=' +
+      encodeURIComponent('Chart Order: ' + v('f-chart')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('f-fallback').style.display = 'block';
+  });
+  // "Order your chart" buttons pick the right chart in the dropdown
+  document.querySelectorAll('[data-chart]').forEach(function (btn) {
+    btn.addEventListener('click', function () { document.getElementById('f-chart').value = btn.dataset.chart; });
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Oracle Orb
+  (function () {
+    var answers = [
+      'The stars say yes', 'It is written', 'Without a doubt', 'Yes, trust it', 'The path is open',
+      'Signs point to yes', 'Most likely', 'The moon smiles on it',
+      'Not yet — wait', 'The mist is thick. Ask again', 'Hidden for now', 'Look within first',
+      'The cards are silent', 'Timing matters here',
+      'Not this time', 'The spirits say no', 'Release this one', 'Doubtful', 'Another door awaits'
+    ];
+    var followups = [
+      'Want the whole story behind the answer? <a href="#book">Book a personal reading</a>.',
+      'The orb gives a glimpse. Gong Hee Fot Choy shows the whole landscape. <a href="#readings">See readings</a>.',
+      'Curious what your stars say? <a href="#charts">Get your birth chart</a>.'
+    ];
+    var orb = document.getElementById('orb'), a = document.getElementById('orb-a'),
+        idle = document.getElementById('orb-idle'), f = document.getElementById('orb-f'),
+        q = document.getElementById('orb-q'), busy = false;
+    function ask() {
+      if (busy) return;
+      if (!q.value.trim()) { q.focus(); f.textContent = 'First, ask your question ✦'; return; }
+      busy = true; a.classList.remove('show'); f.innerHTML = '';
+      orb.classList.remove('orb-glow'); orb.classList.add('shaking');
+      setTimeout(function () {
+        orb.classList.remove('shaking'); orb.classList.add('orb-glow');
+        idle.style.display = 'none';
+        a.textContent = answers[Math.floor(Math.random() * answers.length)];
+        a.classList.add('show');
+        setTimeout(function () { f.innerHTML = followups[Math.floor(Math.random() * followups.length)]; busy = false; }, 900);
+      }, 900);
+    }
+    orb.addEventListener('click', ask);
+    q.addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
+  })();
+</script>
 </body>
 </html>
