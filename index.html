@@ -724,6 +724,7 @@
   .nav-links a { white-space: nowrap; }
   @media (max-width: 1280px) { nav { padding: 16px 24px; } .nav-links { gap: 18px; } .nav-links a { letter-spacing: 1.5px; } }
   @media (max-width: 1100px) { .nav-links { display: none; } }
+  .orb-input::placeholder, .fc-wish::placeholder { color: var(--shadow); opacity: 0.65; font-style: italic; }
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav { padding: 14px 20px; }
@@ -781,7 +782,7 @@
     <p class="section-sub">Hold a yes-or-no question in your mind, type it below, and touch the orb</p>
     <div class="gold-rule"></div>
     <div class="orb-wrap">
-      <input id="orb-q" class="orb-input" type="text" maxlength="140" placeholder="Will this month bring what I've been waiting for?" aria-label="Your question">
+      <input id="orb-q" class="orb-input" type="text" maxlength="140" placeholder="Type your yes-or-no question here…" aria-label="Your question">
       <button id="orb" class="orb orb-glow" type="button" aria-label="Touch the orb for an answer">
         <span class="orb-window"><span id="orb-a" class="orb-answer" aria-live="polite"></span><span id="orb-idle" class="orb-idle">☽</span></span>
       </button>
@@ -797,7 +798,7 @@
     <h2 class="section-title">Lay the board for your wish</h2>
     <p class="section-sub">Hold your wish in your heart, type it below, and let the 32 cards fall into the 32 houses</p>
     <div class="gold-rule"></div>
-    <input id="fc-wish" class="fc-wish" type="text" maxlength="160" placeholder="My wish is..." aria-label="Your wish">
+    <input id="fc-wish" class="fc-wish" type="text" maxlength="160" placeholder="Type your wish here…" aria-label="Your wish">
     <div class="fc-controls">
       <button id="fc-deal" class="btn-primary" type="button">Deal my board</button>
       <button id="fc-month" class="btn-outline" type="button">This month's collective board</button>
