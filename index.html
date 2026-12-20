@@ -750,7 +750,7 @@
   <a href="#" class="nav-logo">✦ Magical Mo Yo ✦</a>
   <ul class="nav-links">
     <li><a href="#oracle">Free Oracle</a></li>
-    <li><a href="#fotchoy">Fot Choy</a></li>
+    <li><a href="#fotchoy">Gong Hee Fot Choy</a></li>
     <li><a href="#readings">Readings</a></li>
     <li><a href="#charts">Charts</a></li>
     <li><a href="#downloads">Downloads</a></li>
@@ -779,10 +779,10 @@
   <div class="section-inner">
     <span class="eyebrow">Free · Ask anytime</span>
     <h2 class="section-title">Ask the Oracle Orb</h2>
-    <p class="section-sub">Hold a yes-or-no question in your mind, type it below, and touch the orb</p>
+    <p class="section-sub">Hold a yes-or-no question in your mind, type it in the box (or use the sample), and touch the orb</p>
     <div class="gold-rule"></div>
     <div class="orb-wrap">
-      <input id="orb-q" class="orb-input" type="text" maxlength="140" placeholder="Type your yes-or-no question here…" aria-label="Your question">
+      <input id="orb-q" class="orb-input" type="text" maxlength="140" placeholder="Will this month bring what I've been waiting for?" aria-label="Your question">
       <button id="orb" class="orb orb-glow" type="button" aria-label="Touch the orb for an answer">
         <span class="orb-window"><span id="orb-a" class="orb-answer" aria-live="polite"></span><span id="orb-idle" class="orb-idle">☽</span></span>
       </button>
@@ -794,11 +794,11 @@
 <!-- FOT CHOY INSTANT BOARD -->
 <section class="fc-section" id="fotchoy">
   <div class="section-inner">
-    <span class="eyebrow">Instant · Gong Hee Fot Choy</span>
-    <h2 class="section-title">Lay the board for your wish</h2>
+    <span class="eyebrow">Instant Reading</span>
+    <h2 class="section-title">Lay the Gong Hee Fot Choy board for your wish</h2>
     <p class="section-sub">Hold your wish in your heart, type it below, and let the 32 cards fall into the 32 houses</p>
     <div class="gold-rule"></div>
-    <input id="fc-wish" class="fc-wish" type="text" maxlength="160" placeholder="Type your wish here…" aria-label="Your wish">
+    <input id="fc-wish" class="fc-wish" type="text" maxlength="160" placeholder="I wish for..." aria-label="Your wish">
     <div class="fc-controls">
       <button id="fc-deal" class="btn-primary" type="button">Deal my board</button>
       <button id="fc-month" class="btn-outline" type="button">This month's collective board</button>
@@ -1210,6 +1210,16 @@
     btn.addEventListener('click', function () { document.getElementById('f-chart').value = btn.dataset.chart; });
   });
   document.getElementById('yr').textContent = new Date().getFullYear();
+  // Rotating sample questions and wishes (visitors can type their own, or just use the sample)
+  (function () {
+    var qs = ["Will this month bring what I've been waiting for?", 'Is this person right for me?', 'Should I take the leap?', 'Will my money situation improve soon?', 'Is a change coming in my work?'];
+    var ws = ['I wish for...', 'I wish for love that stays', 'I wish for my business to grow', 'I wish for peace at home', 'I wish for a fresh start'];
+    var q = document.getElementById('orb-q'), w = document.getElementById('fc-wish'), i = 0;
+    setInterval(function () { i++;
+      if (document.activeElement !== q) q.placeholder = qs[i % qs.length];
+      if (document.activeElement !== w) w.placeholder = ws[i % ws.length];
+    }, 3500);
+  })();
   // Oracle Orb
   (function () {
     var answers = [
@@ -1229,7 +1239,7 @@
         q = document.getElementById('orb-q'), busy = false;
     function ask() {
       if (busy) return;
-      if (!q.value.trim()) { q.focus(); f.textContent = 'First, ask your question ✦'; return; }
+      if (!q.value.trim()) q.value = q.placeholder;
       busy = true; a.classList.remove('show'); f.innerHTML = '';
       orb.classList.remove('orb-glow'); orb.classList.add('shaking');
       setTimeout(function () {
@@ -1315,7 +1325,7 @@
       if (c.s.k === 'S') html += '<p>A spade here means something is pushing against your wish right now. Look at what stands in the way.</p>';
       if (seqs.length) html += '<div class="fc-seq"><p><strong>Patterns on your board</strong></p>' +
         seqs.map(function (q) { return '<p>' + q.n + ' ' + RANK_NAMES[q.r] + 's together: ' + SEQ[q.r][q.n] + '</p>'; }).join('') + '</div>';
-      html += '<p class="fc-note">Tap any house on the board to read it. Want Mo to read your whole board with you? <a href="#book" style="color:var(--gold)">Book a live Fot Choy reading</a>.</p>';
+      html += '<p class="fc-note">Tap any house on the board to read it. Want Mo to read your whole board with you? <a href="#book" style="color:var(--gold)">Book a live Gong Hee Fot Choy reading</a>.</p>';
       read.innerHTML = html;
     }
     function deal(seed) {
@@ -1333,7 +1343,7 @@
       setTimeout(showWish, 60 * 32 + 300);
     }
     document.getElementById('fc-deal').addEventListener('click', function () {
-      if (!wish.value.trim()) { wish.focus(); read.innerHTML = '<p class="fc-note">First, make your wish ✦</p>'; return; }
+      if (!wish.value.trim()) { if (wish.placeholder === 'I wish for...') { wish.focus(); read.innerHTML = '<p class="fc-note">Finish the sentence: what do you wish for? ✦</p>'; return; } wish.value = wish.placeholder; }
       mode = 'personal'; deal(Math.floor(Math.random() * 1e9));
     });
     document.getElementById('fc-month').addEventListener('click', function () {
