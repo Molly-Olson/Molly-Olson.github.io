@@ -725,6 +725,14 @@
   @media (max-width: 1280px) { nav { padding: 16px 24px; } .nav-links { gap: 18px; } .nav-links a { letter-spacing: 1.5px; } }
   @media (max-width: 1100px) { .nav-links { display: none; } }
   .orb-input::placeholder, .fc-wish::placeholder { color: var(--shadow); opacity: 0.65; font-style: italic; }
+  .rf-label { display:block; font-size:11px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:8px; }
+  .rf-input { width:100%; background:var(--ink-mid); border:1px solid var(--line-soft); color:var(--petal); padding:12px 16px; font-family:'Cormorant Garamond',serif; font-size:17px; outline:none; }
+  .rf-input:focus { border-color: var(--gold-dim); }
+  #readings .offerings-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  #readings .offering-card { padding: 40px 28px; }
+  @media (min-width: 769px) and (max-width: 1100px) { #readings .offerings-grid { grid-template-columns: repeat(2, 1fr); } }
+  #readings .offering-link { display: inline-block; white-space: nowrap; margin-bottom: 12px; }
+  #readings .offering-price { line-height: 2; }
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav { padding: 14px 20px; }
@@ -822,24 +830,32 @@
         <span class="offering-symbol">✦</span>
         <h3>Gong Hee Fot Choy</h3>
         <p>A rare 1920s oracle system that reads the full landscape of your life — love, fortune, health, home, and the path ahead. Unlike any reading you have experienced before.</p>
-        <span class="offering-price">$88 live &nbsp;·&nbsp; $44 pre-recorded</span>
-        <a href="#book" class="offering-link">Book this reading</a>
+        <span class="offering-price">$111 live<br>$77 recorded</span>
+        <a href="#book" class="offering-link">Book live</a><br><a href="#request" class="offering-link" data-rec="Gong Hee Fot Choy, recorded ($77)">Request a recording</a>
       </div>
 
       <div class="offering-card">
         <span class="offering-symbol">☽</span>
         <h3>Tarot Reading</h3>
         <p>Candlelit, intuitive, deeply personal. We explore what the cards reveal about where you are right now — and what's moving toward you.</p>
-        <span class="offering-price">$66 live &nbsp;·&nbsp; $33 pre-recorded</span>
-        <a href="#book" class="offering-link">Book this reading</a>
+        <span class="offering-price">$88 live<br>$55 recorded</span>
+        <a href="#book" class="offering-link">Book live</a><br><a href="#request" class="offering-link" data-rec="Tarot, recorded ($55)">Request a recording</a>
       </div>
 
       <div class="offering-card">
         <span class="offering-symbol">◯</span>
-        <h3>Pendulum &amp; Rune Session</h3>
-        <p>Yes/no clarity and runic guidance for questions that need a direct answer. Grounding, precise, and surprisingly powerful.</p>
-        <span class="offering-price">$44 live &nbsp;·&nbsp; $22 pre-recorded</span>
-        <a href="#book" class="offering-link">Book this reading</a>
+        <h3>Pendulum Reading</h3>
+        <p>Yes/no clarity for the questions that need a straight answer. Mo works the pendulum on camera and sends you the recording.</p>
+        <span class="offering-price">$55 recorded</span>
+        <a href="#request" class="offering-link" data-rec="Pendulum, recorded ($55)">Request a recording</a>
+      </div>
+
+      <div class="offering-card">
+        <span class="offering-symbol">ᚱ</span>
+        <h3>Rune Casting</h3>
+        <p>Elder Futhark runes cast for your question, read with grounded, direct guidance and sent to you as a recording.</p>
+        <span class="offering-price">$44 recorded</span>
+        <a href="#request" class="offering-link" data-rec="Runes, recorded ($44)">Request a recording</a>
       </div>
 
     </div>
@@ -856,7 +872,7 @@
       <p>Created in 1920, Gong Hee Fot Choy is one of the most complete and detailed oracle systems ever devised. Using all 32 cards of a standard playing deck laid across 32 houses of life, it offers a panoramic reading of your world — love, money, health, travel, secrets, and beyond.</p>
       <p>Most people have never encountered it. That is precisely why it works so well — it bypasses expectation and speaks directly.</p>
       <p class="ancient-detail">A reading begins with your wish — a single sentence, whispered or written — and the cards do the rest.</p>
-      <a href="#book" class="btn-outline">Experience the board — $88</a>
+      <a href="#book" class="btn-outline">Book a live board — $111</a>
     </div>
   </div>
 </section>
@@ -1111,6 +1127,32 @@
   </div>
 </section>
 
+<!-- RECORDED READING REQUEST -->
+<section style="background:var(--ink-mid);border-top:1px solid var(--line-soft);padding:80px 32px;" id="request">
+  <div class="section-inner" style="max-width:680px;">
+    <span class="eyebrow">Recorded Readings</span>
+    <h2 class="section-title">Request a Recorded Reading</h2>
+    <p class="section-sub">Tell Mo your question and she'll send your personal video within 48 hours of payment</p>
+    <div class="gold-rule"></div>
+    <form id="rec-form" style="background:var(--ink);border:1px solid var(--line-soft);padding:40px;">
+      <div style="margin-bottom:24px;"><label for="r-name" class="rf-label">Your Name</label><input id="r-name" class="rf-input" type="text" required placeholder="First name is fine"></div>
+      <div style="margin-bottom:24px;"><label for="r-email" class="rf-label">Email (where your video goes)</label><input id="r-email" class="rf-input" type="email" required placeholder="you@example.com"></div>
+      <div style="margin-bottom:24px;"><label for="r-type" class="rf-label">Which Reading?</label>
+        <select id="r-type" class="rf-input" required>
+          <option value="">Select your reading...</option>
+          <option>Gong Hee Fot Choy, recorded ($77)</option>
+          <option>Tarot, recorded ($55)</option>
+          <option>Pendulum, recorded ($55)</option>
+          <option>Runes, recorded ($44)</option>
+        </select></div>
+      <div style="margin-bottom:28px;"><label for="r-q" class="rf-label">Your Question or Wish</label><textarea id="r-q" class="rf-input" rows="4" required placeholder="What would you like guidance on?"></textarea></div>
+      <p style="font-size:14px;color:var(--shadow);font-style:italic;margin-bottom:24px;line-height:1.7;">Pressing the button opens an email with your details filled in. Just hit send! Then pay via Venmo <strong style="color:var(--petal);">@Magical-Mo-888</strong> or Cash App <strong style="color:var(--petal);">$MagicalMo888</strong> with your name in the note, and your video arrives within 48 hours. ✦</p>
+      <button type="submit" class="btn-primary" style="display:block;width:100%;">Send My Request to Mo</button>
+      <p id="r-fallback" style="display:none;font-size:13px;color:var(--mist);font-style:italic;margin-top:16px;text-align:center;">No email app opened? Email your request to <strong style="color:var(--petal);">magicalmo888@gmail.com</strong></p>
+    </form>
+  </div>
+</section>
+
 <!-- BOOKING -->
 <section class="booking" id="book">
   <span class="eyebrow">Ready to begin?</span>
@@ -1188,6 +1230,18 @@
 </footer>
 
 <script>
+  // Recorded reading request form
+  document.getElementById('rec-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var body = 'Hi Mo! I would like a recorded reading.\n\nName: ' + v('r-name') + '\nEmail: ' + v('r-email') +
+      '\nReading: ' + v('r-type') + '\n\nMy question or wish:\n' + v('r-q') + '\n\nI will send payment by Venmo / Cash App. Thank you!';
+    window.location.href = 'mailto:magicalmo888@gmail.com?subject=' + encodeURIComponent('Recorded Reading Request: ' + v('r-type')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('r-fallback').style.display = 'block';
+  });
+  document.querySelectorAll('[data-rec]').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('r-type').value = a.dataset.rec; });
+  });
   // Chart order form: puts the customer's details into the email for them
   var form = document.getElementById('chart-form');
   form.addEventListener('submit', function (e) {
